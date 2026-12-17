@@ -1,97 +1,135 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+<div align="center">
 
-# Getting Started
+# 🛒 SwiftCart
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+**A mobile e-commerce app built with React Native, inspired by Flipkart.**
 
-## Step 1: Start Metro
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Zustand](https://img.shields.io/badge/State-Zustand-433E38?style=flat-square)
+![React Navigation](https://img.shields.io/badge/React_Navigation-6B52AE?style=flat-square&logo=react&logoColor=white)
+![Platform](https://img.shields.io/badge/Android_%7C_iOS-3DDC84?style=flat-square&logo=android&logoColor=white)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+</div>
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 📌 Project Description
 
-# OR using Yarn
-yarn start
+**SwiftCart** is a cross-platform shopping app for Android and iOS. Users can sign up and log in, browse a product catalogue, open a product page, mark favourites, add items to a cart and place an order, with a smooth, animated interface and a choice of theme and language.
+
+**Core objectives**
+
+- Build a complete shopping flow on mobile: browse, view details, favourite, add to cart, order.
+- Handle authentication properly with Firebase Authentication and secure on-device token storage.
+- Keep the code organised: screens, navigators, global stores and context providers in separate folders.
+
+## ✨ Key Features
+
+- 🔐 **Authentication:** sign-up and login screens backed by Firebase Authentication, with the session token kept in the device keychain.
+- 🛍️ **Product listing:** a responsive home screen that loads products from a public product API and renders them in a scrollable list.
+- 🔎 **Single-product page:** a details screen for each product with add-to-cart.
+- ❤️ **Favourites:** save products to a dedicated favourites screen.
+- 🧺 **Cart and order placement:** cart state managed with Zustand, plus an animated empty-cart state (Lottie).
+- 🎨 **Theme and language:** theme and language context providers, with a settings screen to change them.
+- 👤 **Profile screen** and drawer plus bottom-tab navigation.
+- ✅ **Form validation** on auth forms with React Hook Form and Yup.
+
+## 🛠️ Tech Stack
+
+| Area | Technology |
+|---|---|
+| Framework | React Native (React Native CLI), TypeScript |
+| Navigation | React Navigation (native stack, bottom tabs, drawer) |
+| State management | Zustand stores, React Context (theme, language) |
+| Authentication | Firebase Authentication (React Native Firebase) |
+| Secure storage | react-native-keychain, AsyncStorage |
+| Forms and validation | React Hook Form, Yup |
+| UI and animation | Lottie, Reanimated, Gesture Handler, Vector Icons |
+| Testing and quality | Jest, ESLint, Prettier |
+
+## 📁 Project Structure
+
+```text
+src/
+├── App.tsx            # App entry, providers
+├── Context/           # Theme and language context
+├── Navigator/         # Stack and tab navigators
+├── Store/             # Zustand stores (cart, auth token)
+└── screens/           # Home, Details, Cart, Favorite, Login, SignUp, Profile, Setting
 ```
 
-## Step 2: Build and run your app
+## ⚙️ Setup and Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js (LTS) and npm
+- Android Studio with an Android emulator or a physical device (for Android)
+- Xcode and CocoaPods (for iOS, macOS only)
+- A Firebase project with Authentication enabled
+- The standard [React Native environment setup](https://reactnative.dev/docs/set-up-your-development-environment)
 
-```sh
-# Using npm
-npm run android
+### Steps
 
-# OR using Yarn
-yarn android
-```
+1. **Clone the repository and switch to the default branch**
 
-### iOS
+   ```bash
+   git clone https://github.com/nikhil-khulbe/project-ecommerce-submodule.git
+   cd project-ecommerce-submodule
+   git checkout nikhil
+   ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+2. **Install dependencies**
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+   ```bash
+   npm install
+   ```
 
-```sh
-bundle install
-```
+3. **Configure Firebase**
 
-Then, and every time you update your native dependencies, run:
+   Create a Firebase project, add an Android app with the package name com.projectecommerce, enable the sign-in method used by the app in **Authentication**, and place your own google-services.json in android/app/.
 
-```sh
-bundle exec pod install
-```
+4. **Start Metro**
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+   ```bash
+   npm start
+   ```
 
-```sh
-# Using npm
-npm run ios
+5. **Run the app**
 
-# OR using Yarn
-yarn ios
-```
+   ```bash
+   # Android
+   npm run android
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+   # iOS (macOS only)
+   bundle install
+   cd ios && bundle exec pod install && cd ..
+   npm run ios
+   ```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Useful scripts
 
-## Step 3: Modify your app
+| Command | What it does |
+|---|---|
+| npm start | Starts the Metro bundler |
+| npm run android | Builds and runs the app on Android |
+| npm run ios | Builds and runs the app on iOS |
+| npm test | Runs the Jest tests |
+| npm run lint | Lints the project with ESLint |
 
-Now that you have successfully run the app, let's make changes!
+## 🖼️ Demo
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+SwiftCart is a mobile app, so there is no hosted web demo. Run it locally with the steps above. The full-stack projects on my profile have live demos: [FieldRun](https://github.com/nikhil-khulbe/field-run), [Shipment Tracker](https://github.com/nikhil-khulbe/shipment-tracker) and [Fixo](https://github.com/nikhil-khulbe/service-booking).
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 🚧 Possible Improvements
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- Connect the cart to a real order backend with payments.
+- Add search, filters and sorting on the product list.
+- Add more automated tests for the stores and screens.
 
-## Congratulations! :tada:
+## 👤 Author
 
-You've successfully run and modified your React Native App. :partying_face:
+**Nikhil Khulbe**, Full-Stack Developer (React Native and Node.js)
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+[![GitHub](https://img.shields.io/badge/GitHub-nikhil--khulbe-181717?style=flat-square&logo=github)](https://github.com/nikhil-khulbe) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhil-khulbe-a461b5282/)
